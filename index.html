@@ -1,0 +1,849 @@
+import React, { useState, useEffect } from 'react';
+
+// ==========================================
+// CUTE INLINE SVGS FOR CLASSROOM ITEMS
+// ==========================================
+const ItemSvg = ({ name, className = "w-24 h-24" }) => {
+  switch (name) {
+    case 'pen':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="42" y="10" width="16" height="60" rx="8" fill="#3B82F6" />
+          <path d="M42 30H58V34H42V30Z" fill="#1E3A8A" />
+          <path d="M50 70L46 85H54L50 70Z" fill="#9CA3AF" />
+          <circle cx="50" cy="85" r="2" fill="#1F2937" />
+          <rect x="47" y="15" width="6" height="15" rx="3" fill="#60A5FA" />
+          <path d="M56 20H62V45H56V20Z" fill="#9CA3AF" rx="2" />
+        </svg>
+      );
+    case 'book':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 20C15 14.4772 19.4772 10 25 10H80V80H25C19.4772 80 15 75.5228 15 70V20Z" fill="#EC4899" />
+          <path d="M25 10V80C25 82.7614 22.7614 85 20 85H75C77.7614 85 80 82.7614 80 80V75H25" fill="#F43F5E" />
+          <path d="M25 15H75V75H25V15Z" fill="#FDF2F8" />
+          <rect x="35" y="25" width="30" height="4" rx="2" fill="#F472B6" />
+          <rect x="35" y="37" width="20" height="4" rx="2" fill="#F472B6" />
+          <rect x="35" y="49" width="30" height="4" rx="2" fill="#F472B6" />
+          <path d="M20 10C22.7614 10 25 12.2386 25 15V75C25 77.7614 22.7614 80 20 80C17.2386 80 15 77.7614 15 75V15C15 12.2386 17.2386 10 20 10Z" fill="#BE185D" />
+        </svg>
+      );
+    case 'pencil':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(45 50 50)">
+            <rect x="42" y="15" width="16" height="55" fill="#EAB308" />
+            <rect x="42" y="15" width="5" height="55" fill="#FACC15" />
+            <path d="M42 70L50 85L58 70H42Z" fill="#FED7AA" />
+            <path d="M47 78.75L50 85L53 78.75H47Z" fill="#1F2937" />
+            <rect x="42" y="5" width="16" height="10" rx="2" fill="#F472B6" />
+            <rect x="42" y="12" width="16" height="3" fill="#9CA3AF" />
+          </g>
+        </svg>
+      );
+    case 'bag':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="25" width="50" height="55" rx="15" fill="#ED64A6" />
+          <path d="M35 25V15C35 12.2386 37.2386 10 40 10H60C62.7614 10 65 12.2386 65 15V25" stroke="#D53F8C" strokeWidth="6" fill="none" />
+          <rect x="32" y="45" width="36" height="28" rx="8" fill="#FBB6CE" />
+          <circle cx="42" cy="55" r="4" fill="#1F2937" />
+          <circle cx="58" cy="55" r="4" fill="#1F2937" />
+          <path d="M46 64C48 66 52 66 54 64" stroke="#1F2937" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M30 38C22 38 20 45 20 50V65C20 70 25 70 25 65" stroke="#ED64A6" strokeWidth="5" strokeLinecap="round" />
+          <path d="M70 38C78 38 80 45 80 50V65C80 70 75 70 75 65" stroke="#ED64A6" strokeWidth="5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'ruler':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-15 50 50)">
+            <rect x="15" y="40" width="70" height="20" rx="3" fill="#FBBF24" />
+            <line x1="25" y1="40" x2="25" y2="48" stroke="#78350F" strokeWidth="2" />
+            <line x1="35" y1="40" x2="35" y2="45" stroke="#78350F" strokeWidth="2" />
+            <line x1="45" y1="40" x2="45" y2="48" stroke="#78350F" strokeWidth="2" />
+            <line x1="55" y1="40" x2="55" y2="45" stroke="#78350F" strokeWidth="2" />
+            <line x1="65" y1="40" x2="65" y2="48" stroke="#78350F" strokeWidth="2" />
+            <line x1="75" y1="40" x2="75" y2="45" stroke="#78350F" strokeWidth="2" />
+            <circle cx="20" cy="50" r="2.5" fill="#78350F" />
+          </g>
+        </svg>
+      );
+    case 'chair':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="20" width="40" height="30" rx="4" fill="#D97706" />
+          <rect x="34" y="24" width="8" height="22" rx="2" fill="#F59E0B" />
+          <rect x="46" y="24" width="8" height="22" rx="2" fill="#F59E0B" />
+          <rect x="58" y="24" width="8" height="22" rx="2" fill="#F59E0B" />
+          <rect x="25" y="50" width="50" height="8" rx="3" fill="#B45309" />
+          <rect x="28" y="58" width="6" height="32" rx="2" fill="#D97706" />
+          <rect x="66" y="58" width="6" height="32" rx="2" fill="#D97706" />
+          <rect x="34" y="58" width="4" height="24" rx="1" fill="#92400E" />
+          <rect x="62" y="58" width="4" height="24" rx="1" fill="#92400E" />
+        </svg>
+      );
+    case 'table':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="40" width="70" height="12" rx="4" fill="#B45309" />
+          <rect x="10" y="32" width="80" height="8" rx="2" fill="#D97706" />
+          <rect x="20" y="52" width="8" height="38" fill="#B45309" />
+          <rect x="72" y="52" width="8" height="38" fill="#B45309" />
+          <rect x="28" y="52" width="4" height="25" fill="#78350F" />
+          <rect x="68" y="52" width="4" height="25" fill="#78350F" />
+        </svg>
+      );
+    case 'desk':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="30" width="70" height="8" rx="2" fill="#D97706" />
+          <rect x="18" y="38" width="64" height="10" fill="#92400E" />
+          <rect x="20" y="48" width="6" height="42" fill="#4B5563" />
+          <rect x="74" y="48" width="6" height="42" fill="#4B5563" />
+          <line x1="26" y1="75" x2="74" y2="75" stroke="#4B5563" strokeWidth="4" />
+        </svg>
+      );
+    case 'duster':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="35" width="60" height="16" rx="4" fill="#0D9488" />
+          <rect x="20" y="51" width="60" height="14" rx="2" fill="#4B5563" />
+          <rect x="25" y="38" width="50" height="4" rx="1" fill="#2DD4BF" />
+        </svg>
+      );
+    case 'eraser':
+      return (
+        <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(20 50 50)">
+            <rect x="20" y="35" width="35" height="30" rx="3" fill="#EF4444" />
+            <rect x="55" y="35" width="25" height="30" rx="3" fill="#3B82F6" />
+            <rect x="50" y="35" width="10" height="30" fill="#E5E7EB" />
+          </g>
+        </svg>
+      );
+    default:
+      return null;
+  }
+};
+
+// ==========================================
+// GAME AUDIO CONFIG (WEB AUDIO API)
+// ==========================================
+const playSoundEffect = (type) => {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'correct') {
+      const now = ctx.currentTime;
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+      osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+      osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+      osc.start(now);
+      osc.stop(now + 0.5);
+    } else if (type === 'wrong') {
+      const now = ctx.currentTime;
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(100, now + 0.3);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    } else if (type === 'click') {
+      const now = ctx.currentTime;
+      osc.frequency.setValueAtTime(600, now);
+      osc.frequency.exponentialRampToValueAtTime(900, now + 0.08);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (type === 'star') {
+      const now = ctx.currentTime;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, now);
+      osc.frequency.exponentialRampToValueAtTime(1760, now + 0.15);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    }
+  } catch (e) {
+    console.log("Audio not supported yet.");
+  }
+};
+
+// ==========================================
+// BRITISH TEXT-TO-SPEECH (TTS) HELPER
+// ==========================================
+const speakText = (text) => {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel(); // Stop active speech
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.82; // Balanced rate for Grade 1 clear delivery
+    utterance.pitch = 1.15; // Slightly higher, friendly pitch
+
+    // Dynamic scan for British English voices (en-GB)
+    const voices = window.speechSynthesis.getVoices();
+    const britishVoice = voices.find(v => 
+      v.lang.toLowerCase().includes('en-gb') || 
+      v.lang.toLowerCase() === 'en-gb'
+    );
+
+    if (britishVoice) {
+      utterance.voice = britishVoice;
+    }
+    
+    window.speechSynthesis.speak(utterance);
+  }
+};
+
+// ==========================================
+// EXERCISE DATA SETS
+// ==========================================
+const HAVE_HAS_DATA = [
+  { id: 1, material: 'pen', sentence: "I [gap] a pen.", answer: "have", display: "I _______ a pen." },
+  { id: 2, material: 'pen', sentence: "He [gap] a pen.", answer: "has", display: "He _______ a pen." },
+  { id: 3, material: 'book', sentence: "I [gap] a book.", answer: "have", display: "I _______ a book." },
+  { id: 4, material: 'book', sentence: "She [gap] a book.", answer: "has", display: "She _______ a book." },
+  { id: 5, material: 'pencil', sentence: "I [gap] a pencil.", answer: "have", display: "I _______ a pencil." },
+  { id: 6, material: 'pencil', sentence: "They [gap] a pencil.", answer: "have", display: "They _______ a pencil." },
+  { id: 7, material: 'bag', sentence: "I [gap] a bag.", answer: "have", display: "I _______ a bag." },
+  { id: 8, material: 'bag', sentence: "Fetya [gap] a bag.", answer: "has", display: "Fetya _______ a bag." },
+  { id: 9, material: 'ruler', sentence: "I [gap] a ruler.", answer: "have", display: "I _______ a ruler." },
+  { id: 10, material: 'ruler', sentence: "We [gap] a ruler.", answer: "have", display: "We _______ a ruler." },
+  { id: 11, material: 'chair', sentence: "The classroom [gap] a chair.", answer: "has", display: "The classroom _______ a chair." },
+  { id: 12, material: 'chair', sentence: "Hiwot [gap] a chair.", answer: "has", display: "Hiwot _______ a chair." },
+  { id: 13, material: 'table', sentence: "We [gap] a table in the room.", answer: "have", display: "We _______ a table in the room." },
+  { id: 14, material: 'table', sentence: "It [gap] a table.", answer: "has", display: "It _______ a table." },
+  { id: 15, material: 'desk', sentence: "The student [gap] a desk.", answer: "has", display: "The student _______ a desk." },
+  { id: 16, material: 'desk', sentence: "I [gap] a desk.", answer: "have", display: "I _______ a desk." },
+  { id: 17, material: 'duster', sentence: "The teacher [gap] a duster.", answer: "has", display: "The teacher _______ a duster." },
+  { id: 18, material: 'duster', sentence: "You [gap] a duster.", answer: "have", display: "You _______ a duster." },
+  { id: 19, material: 'eraser', sentence: "I [gap] an eraser.", answer: "have", display: "I _______ an eraser." },
+  { id: 20, material: 'eraser', sentence: "Amen [gap] an eraser.", answer: "has", display: "Amen _______ an eraser." }
+];
+
+const TO_BE_DATA = [
+  { id: 1, sentence: "I [gap] a student.", answer: "am", display: "I _______ a student." },
+  { id: 2, sentence: "We [gap] in the classroom.", answer: "are", display: "We _______ in the classroom." },
+  { id: 3, sentence: "She [gap] my friend.", answer: "is", display: "She _______ my friend." },
+  { id: 4, sentence: "He [gap] a teacher.", answer: "is", display: "He _______ a teacher." },
+  { id: 5, sentence: "You [gap] very helpful.", answer: "are", display: "You _______ very helpful." },
+  { id: 6, sentence: "They [gap] playing football.", answer: "are", display: "They _______ playing football." },
+  { id: 7, sentence: "It [gap] a sunny day.", answer: "is", display: "It _______ a sunny day." }
+];
+
+export default function App() {
+  const [screen, setScreen] = useState('welcome'); // welcome, explore, have_has_game, to_be_game, summary
+  const [score, setScore] = useState(0);
+  const [stars, setStars] = useState(0);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [feedback, setFeedback] = useState(null); // 'correct' or 'wrong'
+  const [streak, setStreak] = useState(0);
+
+  // Initialize browser Speech Synthesis trigger to load voices on Safari/Chrome
+  useEffect(() => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      // Keep triggering onvoiceschanged to ensure voices cache correctly
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+  }, []);
+
+  // Play instruction sound on screen changes
+  useEffect(() => {
+    if (screen === 'welcome') {
+      speakText("Welcome, grammar explorer! Let's learn have, has, and verbs to be! Click a game to start!");
+    } else if (screen === 'explore') {
+      speakText("Classroom explorer! Tap any item to hear its name!");
+    } else if (screen === 'have_has_game') {
+      speakText("Choose 'have' or 'has' to complete the sentence!");
+    } else if (screen === 'to_be_game') {
+      speakText("Is it am, is, or are? Tap the correct bubble!");
+    }
+  }, [screen]);
+
+  // Handle Answer Submission
+  const handleAnswer = (option) => {
+    if (feedback !== null) return; // Prevent double taps
+
+    const currentQuiz = screen === 'have_has_game' ? HAVE_HAS_DATA[currentIdx] : TO_BE_DATA[currentIdx];
+    const isCorrect = option.toLowerCase() === currentQuiz.answer.toLowerCase();
+
+    setSelectedAnswer(option);
+
+    if (isCorrect) {
+      playSoundEffect('correct');
+      setFeedback('correct');
+      setScore(prev => prev + 10);
+      setStars(prev => prev + 1);
+      setStreak(prev => prev + 1);
+      
+      const completedText = currentQuiz.sentence.replace("[gap]", option);
+      speakText("Brilliant! " + completedText);
+    } else {
+      playSoundEffect('wrong');
+      setFeedback('wrong');
+      setStreak(0);
+      speakText("Uh oh! Let's try again!");
+    }
+  };
+
+  // Move to next exercise
+  const nextQuestion = () => {
+    playSoundEffect('click');
+    const totalQuestions = screen === 'have_has_game' ? HAVE_HAS_DATA.length : TO_BE_DATA.length;
+    
+    if (currentIdx + 1 < totalQuestions) {
+      setCurrentIdx(currentIdx + 1);
+      setSelectedAnswer(null);
+      setFeedback(null);
+    } else {
+      setScreen('summary');
+      speakText("Jolly good! You finished this grammar challenge! Excellent job!");
+    }
+  };
+
+  // Restart Games
+  const startHaveHas = () => {
+    playSoundEffect('click');
+    setScreen('have_has_game');
+    setCurrentIdx(0);
+    setScore(0);
+    setStars(0);
+    setSelectedAnswer(null);
+    setFeedback(null);
+    setStreak(0);
+  };
+
+  const startToBe = () => {
+    playSoundEffect('click');
+    setScreen('to_be_game');
+    setCurrentIdx(0);
+    setScore(0);
+    setStars(0);
+    setSelectedAnswer(null);
+    setFeedback(null);
+    setStreak(0);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[#E0F2FE] via-[#F0FDFA] to-[#FAF5FF] font-sans text-slate-800 pb-12 overflow-hidden select-none">
+      
+      {/* HEADER BAR */}
+      <header className="bg-white/80 backdrop-blur-md border-b-4 border-amber-200 sticky top-0 z-50 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div className="flex items-center space-x-3 cursor-pointer" onClick={() => setScreen('welcome')}>
+          <span className="text-3xl">🎒</span>
+          <h1 className="text-2xl md:text-3xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-indigo-600">
+            Grammar Safari
+          </h1>
+        </div>
+        
+        {/* Kid score board */}
+        <div className="flex items-center space-x-4">
+          <div className="bg-amber-100 border-2 border-amber-400 px-3 py-1.5 rounded-full flex items-center space-x-1 shadow-inner">
+            <span className="text-xl animate-bounce">⭐</span>
+            <span className="font-extrabold text-amber-800 text-lg">{stars} Stars</span>
+          </div>
+          <button 
+            onClick={() => { playSoundEffect('click'); setScreen('welcome'); }}
+            className="bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 font-bold px-4 py-1.5 rounded-full text-sm transition"
+          >
+            🏠 Home
+          </button>
+        </div>
+      </header>
+
+      {/* COMPANION DIALOGUE BOX (PIP THE PANDA) */}
+      <div className="max-w-2xl mx-auto px-4 mt-6">
+        <div className="bg-white rounded-3xl p-4 border-4 border-teal-300 shadow-md flex items-center space-x-4 relative">
+          <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center text-4xl border-2 border-teal-400 animate-pulse">
+            🐼
+          </div>
+          <div className="flex-1">
+            <p className="font-bold text-teal-800 text-xs tracking-wider uppercase">Pip the Panda says:</p>
+            <p className="text-lg font-bold text-slate-700 leading-tight">
+              {screen === 'welcome' && "Hello explorer! Ready to learn matching word bubbles?"}
+              {screen === 'explore' && "Tap classroom materials to hear their names in British voice!"}
+              {screen === 'have_has_game' && "Remember: 'Have' goes with I, you, we, they. 'Has' goes with he, she, it, and single names!"}
+              {screen === 'to_be_game' && "Let's connect pronouns with AM, IS, and ARE! Pop the right bubble!"}
+              {screen === 'summary' && "I say, well done! You are officially a grammar hero!"}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* SCREEN CONTAINER */}
+      <main className="max-w-4xl mx-auto px-4 mt-6">
+        
+        {/* ==========================================
+            SCREEN: WELCOME / CHOOSE GAME 
+           ========================================== */}
+        {screen === 'welcome' && (
+          <div className="text-center space-y-8 py-4">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-black text-indigo-600 drop-shadow-sm tracking-tight">
+                Grammar Safari Adventure!
+              </h2>
+              <p className="text-lg md:text-xl text-slate-600 font-medium mt-2">
+                Learn have, has, and verbs to-be with British speech!
+              </p>
+            </div>
+
+            {/* Core Game Options */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+              
+              {/* Option 1: Explore Vocabulary */}
+              <div 
+                onClick={() => { playSoundEffect('click'); setScreen('explore'); }}
+                className="bg-white hover:bg-emerald-50 border-4 border-emerald-400 rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all cursor-pointer transform hover:-translate-y-2 flex flex-col items-center group"
+              >
+                <div className="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center text-5xl mb-4 group-hover:scale-110 transition-transform">
+                  🎨
+                </div>
+                <h3 className="text-2xl font-black text-emerald-700">Vocabulary Lab</h3>
+                <p className="text-slate-500 font-semibold text-sm mt-2 text-center">
+                  Tap classroom objects and hear them spoken!
+                </p>
+                <span className="mt-4 bg-emerald-500 text-white font-bold px-4 py-2 rounded-full text-sm">
+                  Let's Tap!
+                </span>
+              </div>
+
+              {/* Option 2: Have & Has Game */}
+              <div 
+                onClick={startHaveHas}
+                className="bg-white hover:bg-pink-50 border-4 border-pink-400 rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all cursor-pointer transform hover:-translate-y-2 flex flex-col items-center group"
+              >
+                <div className="w-24 h-24 bg-pink-100 rounded-full flex items-center justify-center text-5xl mb-4 group-hover:scale-110 transition-transform">
+                  🎈
+                </div>
+                <h3 className="text-2xl font-black text-pink-700">Have vs Has</h3>
+                <p className="text-slate-500 font-semibold text-sm mt-2 text-center">
+                  Fill classroom object sentences with Have/Has bubbles!
+                </p>
+                <span className="mt-4 bg-pink-500 text-white font-bold px-4 py-2 rounded-full text-sm">
+                  Play Game!
+                </span>
+              </div>
+
+              {/* Option 3: Verbs To-Be Game */}
+              <div 
+                onClick={startToBe}
+                className="bg-white hover:bg-indigo-50 border-4 border-indigo-400 rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all cursor-pointer transform hover:-translate-y-2 flex flex-col items-center group"
+              >
+                <div className="w-24 h-24 bg-indigo-100 rounded-full flex items-center justify-center text-5xl mb-4 group-hover:scale-110 transition-transform">
+                  ⚡
+                </div>
+                <h3 className="text-2xl font-black text-indigo-700">Am, Is, Are</h3>
+                <p className="text-slate-500 font-semibold text-sm mt-2 text-center">
+                  Pop bubbles to complete matching pronouns sentences!
+                </p>
+                <span className="mt-4 bg-indigo-500 text-white font-bold px-4 py-2 rounded-full text-sm">
+                  Play Game!
+                </span>
+              </div>
+
+            </div>
+
+            {/* Quick tips */}
+            <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 max-w-xl mx-auto flex items-center space-x-3 text-left">
+              <span className="text-2xl">🇬🇧</span>
+              <p className="text-sm text-amber-800 font-medium leading-tight">
+                <strong>British English Audio active:</strong> Ensure speakers are on to hear the British presenter read words and full completed sentences.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ==========================================
+            SCREEN: VOCABULARY EXPLORE / LAB
+           ========================================== */}
+        {screen === 'explore' && (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-black text-emerald-800">Classroom Material Soundboard</h2>
+              <button 
+                onClick={() => setScreen('welcome')}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition"
+              >
+                Back to Menu
+              </button>
+            </div>
+
+            <p className="text-center font-bold text-slate-600 bg-emerald-50 py-2 rounded-full">
+              👉 Click on any picture below to hear its name in British accent! 👈
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+              {[
+                { name: 'pen', label: 'Pen' },
+                { name: 'book', label: 'Book' },
+                { name: 'pencil', label: 'Pencil' },
+                { name: 'bag', label: 'Bag' },
+                { name: 'ruler', label: 'Ruler' },
+                { name: 'chair', label: 'Chair' },
+                { name: 'table', label: 'Table' },
+                { name: 'desk', label: 'Desk' },
+                { name: 'duster', label: 'Duster' },
+                { name: 'eraser', label: 'Eraser' },
+              ].map((item) => (
+                <div 
+                  key={item.name}
+                  onClick={() => {
+                    playSoundEffect('click');
+                    speakText(item.label);
+                  }}
+                  className="bg-white hover:bg-emerald-50 active:scale-95 transition border-4 border-slate-200 hover:border-emerald-400 rounded-3xl p-4 flex flex-col items-center justify-center cursor-pointer shadow-md group"
+                >
+                  <div className="group-hover:scale-110 transition-transform mb-2">
+                    <ItemSvg name={item.name} className="w-18 h-18 sm:w-24 sm:h-24" />
+                  </div>
+                  <span className="font-black text-slate-700 text-lg">{item.label}</span>
+                  <span className="text-emerald-500 text-xs font-bold mt-1 flex items-center space-x-1">
+                    <span>🔊 Speak (UK)</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white p-6 rounded-3xl border-4 border-slate-200 shadow-md text-center max-w-lg mx-auto space-y-4">
+              <p className="text-lg font-bold text-slate-600">Ready to test your grammar skills with these materials?</p>
+              <button 
+                onClick={startHaveHas}
+                className="bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-lg px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-105"
+              >
+                Play Have & Has Game!
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ==========================================
+            SCREEN: HAVE & HAS GAME 
+           ========================================== */}
+        {screen === 'have_has_game' && (
+          <div className="space-y-6">
+            
+            {/* Progress bar info */}
+            <div className="flex justify-between items-center bg-white/70 backdrop-blur-md p-3 rounded-2xl border-2 border-pink-200 shadow-sm">
+              <span className="font-extrabold text-pink-700">Question {currentIdx + 1} of {HAVE_HAS_DATA.length}</span>
+              <div className="flex-1 mx-4 h-4 bg-pink-100 rounded-full overflow-hidden border">
+                <div 
+                  className="bg-gradient-to-r from-pink-400 to-rose-500 h-full transition-all duration-300"
+                  style={{ width: `${((currentIdx + 1) / HAVE_HAS_DATA.length) * 100}%` }}
+                />
+              </div>
+              <span className="font-extrabold text-teal-600">Streak: {streak} 🔥</span>
+            </div>
+
+            {/* Card workspace */}
+            <div className="bg-white border-4 border-pink-300 rounded-3xl p-6 md:p-8 shadow-xl flex flex-col items-center relative space-y-6">
+              
+              {/* Star Splash / Feedback Icon */}
+              {feedback === 'correct' && (
+                <div className="absolute top-4 right-4 animate-bounce bg-emerald-100 text-emerald-600 font-bold px-4 py-2 rounded-full border-2 border-emerald-400 flex items-center space-x-1">
+                  <span>✨ Brilliant!</span>
+                </div>
+              )}
+              {feedback === 'wrong' && (
+                <div className="absolute top-4 right-4 animate-shake bg-rose-100 text-rose-600 font-bold px-4 py-2 rounded-full border-2 border-rose-400 flex items-center space-x-1">
+                  <span>🎈 Let's Try!</span>
+                </div>
+              )}
+
+              {/* Classroom Object Visual */}
+              <div 
+                className="cursor-pointer hover:scale-105 transition-transform"
+                onClick={() => speakText(`This is a ${HAVE_HAS_DATA[currentIdx].material}`)}
+              >
+                <div className="p-4 bg-pink-50 rounded-full border-2 border-dashed border-pink-300 shadow-inner">
+                  <ItemSvg name={HAVE_HAS_DATA[currentIdx].material} className="w-32 h-32" />
+                </div>
+                <p className="text-center font-bold text-xs text-pink-400 uppercase mt-1">Tap object to speak name</p>
+              </div>
+
+              {/* Interactive Sentence display */}
+              <div className="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 text-center shadow-inner">
+                <p className="text-2xl md:text-3xl font-black text-slate-700 tracking-wide flex flex-wrap justify-center items-center gap-x-3">
+                  {HAVE_HAS_DATA[currentIdx].display.split("_______").map((part, i) => (
+                    <React.Fragment key={i}>
+                      <span>{part}</span>
+                      {i === 0 && (
+                        <span className={`inline-block px-6 py-2 rounded-2xl border-4 min-w-[140px] text-center ${
+                          selectedAnswer 
+                            ? (feedback === 'correct' ? 'bg-emerald-100 border-emerald-400 text-emerald-700' : 'bg-rose-100 border-rose-400 text-rose-700')
+                            : 'bg-amber-100 border-amber-300 border-dashed text-amber-600 animate-pulse'
+                        }`}>
+                          {selectedAnswer || "❓"}
+                        </span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </p>
+                {selectedAnswer && (
+                  <button 
+                    onClick={() => speakText(HAVE_HAS_DATA[currentIdx].sentence.replace("[gap]", selectedAnswer))}
+                    className="mt-3 text-indigo-600 font-extrabold text-sm hover:underline flex items-center justify-center mx-auto space-x-1"
+                  >
+                    <span>🔊 Repeat sentence (UK)</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Action Floating Buttons */}
+              <div className="w-full">
+                <p className="text-center font-extrabold text-slate-500 mb-3 text-sm">CHOOSE THE CORRECT BUBBLE:</p>
+                <div className="flex justify-center space-x-6">
+                  {['have', 'has'].map((option) => {
+                    const isSelected = selectedAnswer?.toLowerCase() === option.toLowerCase();
+                    const btnColorClass = option === 'have' 
+                      ? 'from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white shadow-blue-200' 
+                      : 'from-pink-400 to-rose-500 hover:from-pink-500 hover:to-rose-600 text-white shadow-rose-200';
+
+                    return (
+                      <button
+                        key={option}
+                        disabled={feedback !== null}
+                        onClick={() => handleAnswer(option)}
+                        className={`text-2xl md:text-3xl font-black px-10 py-5 rounded-full bg-gradient-to-r shadow-lg transform active:scale-95 transition-all duration-150 ${btnColorClass} ${
+                          feedback !== null && !isSelected ? 'opacity-40 scale-90' : 'hover:-translate-y-1'
+                        }`}
+                      >
+                        {option.toUpperCase()}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Navigation/Next button */}
+              {feedback !== null && (
+                <div className="w-full flex justify-center pt-2">
+                  {feedback === 'correct' ? (
+                    <button
+                      onClick={nextQuestion}
+                      className="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xl px-12 py-4 rounded-full shadow-lg transform hover:scale-105 transition"
+                    >
+                      Next Question ➜
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        playSoundEffect('click');
+                        setSelectedAnswer(null);
+                        setFeedback(null);
+                        speakText("Try again, you can do it!");
+                      }}
+                      className="bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xl px-12 py-4 rounded-full shadow-lg transform hover:scale-105 transition"
+                    >
+                      Try Again 🔄
+                    </button>
+                  )}
+                </div>
+              )}
+
+            </div>
+          </div>
+        )}
+
+        {/* ==========================================
+            SCREEN: VERBS TO-BE GAME 
+           ========================================== */}
+        {screen === 'to_be_game' && (
+          <div className="space-y-6">
+            
+            {/* Progress bar info */}
+            <div className="flex justify-between items-center bg-white/70 backdrop-blur-md p-3 rounded-2xl border-2 border-indigo-200 shadow-sm">
+              <span className="font-extrabold text-indigo-700">Question {currentIdx + 1} of {TO_BE_DATA.length}</span>
+              <div className="flex-1 mx-4 h-4 bg-indigo-100 rounded-full overflow-hidden border">
+                <div 
+                  className="bg-gradient-to-r from-indigo-400 to-indigo-600 h-full transition-all duration-300"
+                  style={{ width: `${((currentIdx + 1) / TO_BE_DATA.length) * 100}%` }}
+                />
+              </div>
+              <span className="font-extrabold text-teal-600">Streak: {streak} 🔥</span>
+            </div>
+
+            {/* To-Be Workspace */}
+            <div className="bg-white border-4 border-indigo-300 rounded-3xl p-6 md:p-8 shadow-xl flex flex-col items-center relative space-y-6">
+              
+              {/* Star Splash / Feedback Icon */}
+              {feedback === 'correct' && (
+                <div className="absolute top-4 right-4 animate-bounce bg-emerald-100 text-emerald-600 font-bold px-4 py-2 rounded-full border-2 border-emerald-400 flex items-center space-x-1">
+                  <span>✨ You Rock!</span>
+                </div>
+              )}
+              {feedback === 'wrong' && (
+                <div className="absolute top-4 right-4 animate-shake bg-rose-100 text-rose-600 font-bold px-4 py-2 rounded-full border-2 border-rose-400 flex items-center space-x-1">
+                  <span>🎯 Give it another go!</span>
+                </div>
+              )}
+
+              {/* Companion Panda Icon Indicator */}
+              <div className="p-4 bg-indigo-50 rounded-full border-2 border-dashed border-indigo-300 shadow-inner text-5xl">
+                🧑‍🎓🏫☀️
+              </div>
+
+              {/* Interactive Sentence display */}
+              <div className="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 text-center shadow-inner">
+                <p className="text-2xl md:text-3xl font-black text-slate-700 tracking-wide flex flex-wrap justify-center items-center gap-x-3">
+                  {TO_BE_DATA[currentIdx].display.split("_______").map((part, i) => (
+                    <React.Fragment key={i}>
+                      <span>{part}</span>
+                      {i === 0 && (
+                        <span className={`inline-block px-6 py-2 rounded-2xl border-4 min-w-[140px] text-center ${
+                          selectedAnswer 
+                            ? (feedback === 'correct' ? 'bg-emerald-100 border-emerald-400 text-emerald-700' : 'bg-rose-100 border-rose-400 text-rose-700')
+                            : 'bg-amber-100 border-amber-300 border-dashed text-amber-600 animate-pulse'
+                        }`}>
+                          {selectedAnswer || "❓"}
+                        </span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </p>
+                {selectedAnswer && (
+                  <button 
+                    onClick={() => speakText(TO_BE_DATA[currentIdx].sentence.replace("[gap]", selectedAnswer))}
+                    className="mt-3 text-indigo-600 font-extrabold text-sm hover:underline flex items-center justify-center mx-auto space-x-1"
+                  >
+                    <span>🔊 Repeat sentence (UK)</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Action Floating Buttons */}
+              <div className="w-full">
+                <p className="text-center font-extrabold text-slate-500 mb-3 text-sm">CHOOSE THE CORRECT WORD BUBBLE:</p>
+                <div className="flex flex-wrap justify-center gap-4">
+                  {['am', 'is', 'are'].map((option) => {
+                    const isSelected = selectedAnswer?.toLowerCase() === option.toLowerCase();
+                    const btnColorClass = option === 'am' 
+                      ? 'from-teal-400 to-cyan-500 shadow-teal-200' 
+                      : option === 'is' 
+                      ? 'from-purple-400 to-indigo-500 shadow-purple-200'
+                      : 'from-amber-400 to-orange-500 shadow-amber-200';
+
+                    return (
+                      <button
+                        key={option}
+                        disabled={feedback !== null}
+                        onClick={() => handleAnswer(option)}
+                        className={`text-2xl md:text-3xl font-black px-12 py-5 rounded-full bg-gradient-to-r text-white shadow-lg transform active:scale-95 transition-all duration-150 ${btnColorClass} ${
+                          feedback !== null && !isSelected ? 'opacity-40 scale-90' : 'hover:-translate-y-1'
+                        }`}
+                      >
+                        {option.toUpperCase()}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Navigation/Next button */}
+              {feedback !== null && (
+                <div className="w-full flex justify-center pt-2">
+                  {feedback === 'correct' ? (
+                    <button
+                      onClick={nextQuestion}
+                      className="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xl px-12 py-4 rounded-full shadow-lg transform hover:scale-105 transition"
+                    >
+                      Next Question ➜
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        playSoundEffect('click');
+                        setSelectedAnswer(null);
+                        setFeedback(null);
+                        speakText("Try again, you can do it!");
+                      }}
+                      className="bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xl px-12 py-4 rounded-full shadow-lg transform hover:scale-105 transition"
+                    >
+                      Try Again 🔄
+                    </button>
+                  )}
+                </div>
+              )}
+
+            </div>
+          </div>
+        )}
+
+        {/* ==========================================
+            SCREEN: SUMMARY / END GAME TROPHY
+           ========================================== */}
+        {screen === 'summary' && (
+          <div className="text-center space-y-8 py-8 bg-white border-4 border-amber-300 rounded-3xl p-6 md:p-10 shadow-xl max-w-2xl mx-auto relative overflow-hidden">
+            
+            {/* Sparkling backgrounds */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-amber-50 to-orange-50 opacity-50 z-0"></div>
+
+            <div className="relative z-10 space-y-6">
+              <div className="inline-block animate-bounce text-7xl">🏆</div>
+              
+              <h2 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600">
+                You Completed The Safari Adventure!
+              </h2>
+
+              <p className="text-xl font-bold text-slate-600">
+                You scored a fantastic <span className="text-amber-500 text-2xl">{score} points</span> and earned a stellar collection of stars!
+              </p>
+
+              {/* Rewards Box */}
+              <div className="bg-amber-50 rounded-2xl p-6 border-2 border-amber-200 max-w-sm mx-auto shadow-inner">
+                <p className="text-sm font-extrabold text-amber-700 uppercase tracking-widest">Rewards Claimed</p>
+                <div className="flex justify-center space-x-2 mt-3">
+                  {[...Array(Math.min(stars, 8))].map((_, i) => (
+                    <span key={i} className="text-3xl animate-pulse">⭐</span>
+                  ))}
+                </div>
+                <p className="text-slate-600 font-bold mt-2 text-sm">{stars} Total Star Badges</p>
+              </div>
+
+              {/* Action Choices */}
+              <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+                <button
+                  onClick={() => setScreen('welcome')}
+                  className="bg-slate-700 hover:bg-slate-800 text-white font-extrabold text-lg px-8 py-3 rounded-full shadow-md transition transform hover:scale-105"
+                >
+                  🏠 Back Home
+                </button>
+                <button
+                  onClick={startHaveHas}
+                  className="bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-lg px-8 py-3 rounded-full shadow-md transition transform hover:scale-105"
+                >
+                  🔄 Have vs Has Game
+                </button>
+                <button
+                  onClick={startToBe}
+                  className="bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-lg px-8 py-3 rounded-full shadow-md transition transform hover:scale-105"
+                >
+                  🔄 To-Be (Am/Is/Are) Game
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+      </main>
+
+      {/* FOOTER & ACCESSIBILITY */}
+      <footer className="mt-12 text-center text-slate-400 text-xs font-semibold">
+        <p>Built with ❤️ for Grade 1 Grammar Explorers</p>
+        <p className="mt-1">Use a web browser with British English (en-GB) speech synthesis support for the best audio experience.</p>
+      </footer>
+    </div>
+  );
+}
